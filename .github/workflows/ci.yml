@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  android:
+    runs-on: ubuntu-latest
+    env:
+      # Exercises the optional deep-link manifest entries.
+      DEEP_LINK_SCHEME: saasshell
+      DEEP_LINK_HOSTS: example.com
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run sync
+      - run: ./gradlew assembleDebug
+        working-directory: android
+
+  ios:
+    runs-on: xcode-27
+    env:
+      DEEP_LINK_SCHEME: saasshell
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - name: Check the Swift URL policy against the shared fixtures
+        run: |
+          swiftc ios/App/App/UrlPolicy.swift tests/native/main.swift -o "$RUNNER_TEMP/url-policy"
+          "$RUNNER_TEMP/url-policy"
+      - name: Build for the simulator
+        run: >-
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug
+          -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

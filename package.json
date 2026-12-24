@@ -1,0 +1,46 @@
+{
+  "name": "capacitor-saas-shell",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor (Android + iOS) shell that turns an existing web SaaS dashboard into a mobile app.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/balbilgisayar/capacitor-saas-shell.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:native": "java tests/native/UrlPolicyCheck.java",
+    "check": "npm run lint && npm run build && npm test && npm run test:native",
+    "configure": "node scripts/configure-native.ts",
+    "sync": "npm run build && npm run configure && cap sync",
+    "android": "npm run sync && cap open android",
+    "ios": "npm run sync && cap open ios",
+    "assets": "npx --yes @capacitor/assets@4 generate --android --ios --iconBackgroundColor \"#2563eb\" --iconBackgroundColorDark \"#2563eb\" --splashBackgroundColor \"#ffffff\" --splashBackgroundColorDark \"#111827\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/network": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
