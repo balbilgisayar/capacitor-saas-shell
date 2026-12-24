@@ -43,7 +43,7 @@ jobs:
         working-directory: android
 
   ios:
-    runs-on: xcode-27
+    runs-on: macos-latest
     env:
       DEEP_LINK_SCHEME: saasshell
     steps:
