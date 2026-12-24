@@ -1,0 +1,10 @@
+myapp://orders/42	https://app.example.com/orders/42
+myapp://orders/42?tab=a#top	https://app.example.com/orders/42?tab=a#top
+myapp:///settings	https://app.example.com/settings
+myapp://evil.test/x	https://app.example.com/evil.test/x
+MYAPP://reports	https://app.example.com/reports
+https://app.example.com/invoices/7	https://app.example.com/invoices/7
+https://evil.test/	-
+http://app.example.com/	-
+otherapp://orders	-
+javascript:alert(1)	-

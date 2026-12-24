@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loading</title>
+  </head>
+  <body>
+    <main id="screen" aria-live="polite">
+      <div id="spinner" class="spinner" role="status" aria-label="Loading"></div>
+      <section id="offline" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3l18 18M8.5 16.5a5 5 0 017 0M5 12.9a10 10 0 015-2.7m4.9.4a10 10 0 014.1 2.3M2 9a15 15 0 014.2-2.7m4.5-1.2A15 15 0 0122 9M12 20h.01" />
+        </svg>
+        <h1 id="title"></h1>
+        <p id="message"></p>
+        <button id="retry" type="button">Try again</button>
+      </section>
+    </main>
+    <script type="module" src="./index.ts"></script>
+  </body>
+</html>
